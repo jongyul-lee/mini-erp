@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
+@RequestMapping("/api/v1/product")
 public class ProductController {
 
     private final ProductService productService;
@@ -19,25 +20,45 @@ public class ProductController {
         this.productService =  productService;
     }
 
-    // 등록
-    @PostMapping("/api/v1/product")
+    /* 상품 등록 */
+    @PostMapping
     public ResponseEntity<Void> add(@RequestBody ProductDto request){
         productService.add(request);
 
         return ResponseEntity.status(201).build();
     }
 
-    @GetMapping("/api/v1/product/{name}")
-    public ResponseEntity<Optional<ProductDto>> getByName(@PathVariable String name){
-        var result = productService.findByName(name);
+    /* 상품 이름으로 조회 */
+    @GetMapping("/name/{name}")
+    public ResponseEntity<ProductDto> getByName(@PathVariable String name){
+        var result = productService.findByName(name)
+                .orElseThrow(()-> new IllegalArgumentException("Product not found"));
 
         return ResponseEntity.ok().body(result);
     }
 
-    @GetMapping("/api/v1/products")
+    /* 상품 ID로 조회*/
+    @GetMapping("/{productId}")
+    public ResponseEntity<ProductDto> getById(@PathVariable Long productId){
+        var result = productService.findById(productId)
+                .orElseThrow(() -> new IllegalArgumentException("Product not found"));
+
+        return ResponseEntity.ok().body(result);
+    }
+
+    /* 모든 상품 조회 */
+    @GetMapping("/all")
     public ResponseEntity<List<ProductDto>> getAll(){
         var result = productService.findAll();
 
         return  ResponseEntity.ok(result);
+    }
+
+    /* 상품 정보 업데이트 */
+    @PutMapping("/{productId}")
+    public ResponseEntity<Integer> update(@PathVariable Long productId, @RequestBody ProductDto request){
+        var result = productService.update(productId, request);
+
+        return ResponseEntity.ok().body(result);
     }
 }

@@ -31,13 +31,27 @@ public class ProductService {
         productMapper.insert(dto);
     }
 
-
-    public List<ProductDto> findAll() {
-
-        return productMapper.findAll();
+    public Optional<ProductDto> findById(Long id) {
+        return productMapper.findById(id);
     }
 
     public Optional<ProductDto> findByName(String name) {
         return productMapper.findByName(name);
+    }
+
+    public List<ProductDto> findAll() {
+        return productMapper.findAll();
+    }
+
+    @Transactional
+    public int update(Long productId, ProductDto request) {
+
+        ProductDto dto = new  ProductDto();
+
+        dto.setId(productId);
+        dto.setName(request.getName());
+        dto.setPrice(request.getPrice());
+
+        return productMapper.update(dto);
     }
 }

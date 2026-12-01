@@ -17,6 +17,18 @@
 
     </insert>
 
+    <select id="findById" resultType="com.minierp.api_server.dto.product.ProductDto">
+        select
+            product_id as id,
+            product_name as name,
+            price,
+            stock_quantity
+        from
+            products
+        where
+           product_id = #{id}
+    </select>
+
     <select id="findByName" resultType="com.minierp.api_server.dto.product.ProductDto">
         select
             product_id as id,
@@ -38,5 +50,15 @@
         from
             products
     </select>
+
+    <update id="update">
+        UPDATE
+            products
+        SET
+            product_name = #{name},
+            price = #{price}
+        WHERE
+            product_id = #{id}
+    </update>
 
 </mapper>

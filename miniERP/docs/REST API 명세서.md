@@ -7,8 +7,8 @@
 |---|---|---|---|---|
 | 상품 | 등록 | POST | `/api/v1/product` | 완료 |
 | 상품 | 이름 조회 | GET | `/api/v1/product/{name}` | 완료 |
-| 상품 | 전체 조회 | GET | `/api/v1/products` | 완료 |
-| 상품 | 정보 수정 | PATCH | `/api/v1/product/{productId}` | 예정 |
+| 상품 | 전체 조회 | GET | `/api/v1/product/all` | 완료 |
+| 상품 | 정보 수정 | PATCH | `/api/v1/product/{productId}` | 완료 |
 | 상품 | 재고 입고 | POST | `/api/v1/product/{productId}/stock-in` | 예정 |
 | 상품 | 재고 부족 목록 조회 | GET | `/api/v1/products/low-stock` | 예정 |
 | 주문 | 생성 | POST | `/api/v1/order` | 완료 |
@@ -41,7 +41,7 @@
 - [x] 상품 등록
 - [x] 상품 이름 조회
 - [x] 상품 전체 조회
-- [ ] 상품 정보 수정
+- [X] 상품 정보 수정
 - [ ] 상품 재고 입고
 - [ ] 재고 부족 상품 조회
 

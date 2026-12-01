@@ -12,4 +12,6 @@ public interface ProductMapper {
     void insert(ProductDto dto);
     Optional<ProductDto> findByName(String name);
     List<ProductDto> findAll();
+    Optional<ProductDto> findById(Long id);
+    int update(ProductDto dto);
 }
