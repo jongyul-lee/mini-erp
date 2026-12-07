@@ -61,4 +61,20 @@ public class ProductController {
 
         return ResponseEntity.ok().body(result);
     }
+
+    @PostMapping("/{productId}/stock/increase")
+    public ResponseEntity<Integer> increaseQuantity(@PathVariable Long productId, @RequestParam int quantity){
+
+        productService.increaseStock(productId, quantity);
+
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/{productId}/stock/decrease")
+    public ResponseEntity<Integer> decreaseQuantity(@PathVariable Long productId, @RequestParam int quantity){
+
+        productService.decreaseStock(productId, quantity);
+
+        return ResponseEntity.ok().build();
+    }
 }

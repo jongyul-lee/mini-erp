@@ -2,6 +2,7 @@ package com.minierp.api_server.mapper;
 
 import com.minierp.api_server.dto.product.ProductDto;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 import java.util.Optional;
@@ -14,4 +15,10 @@ public interface ProductMapper {
     List<ProductDto> findAll();
     Optional<ProductDto> findById(Long id);
     int update(ProductDto dto);
+
+    // 재고 증가
+    int increaseStock(@Param("id") Long productId, @Param("quantity") int quantity);
+
+    // 재고 감소
+    int decreaseStock(@Param("id") Long productId, @Param("quantity") int quantity);
 }

@@ -54,4 +54,34 @@ public class ProductService {
 
         return productMapper.update(dto);
     }
+
+    @Transactional
+    public void increaseStock(Long productId, int quantity) {
+
+        if(quantity <= 0){
+            throw new IllegalArgumentException("재고 입고 수량이 0보다 커야합니다.");
+        }
+
+       int result = productMapper.increaseStock(productId, quantity);
+
+        if (result == 0) {
+            throw new IllegalStateException(
+                    "상품이 존재하지 않거나 재고가 부족합니다.");
+        }
+    }
+
+    @Transactional
+    public void decreaseStock(Long productId, int quantity) {
+
+        if(quantity <= 0){
+            throw new IllegalArgumentException("재고 입고 수량이 0보다 커야합니다.");
+        }
+
+        int result = productMapper.decreaseStock(productId, quantity);
+
+        if (result == 0) {
+            throw new IllegalStateException(
+                    "상품이 존재하지 않거나 재고가 부족합니다.");
+        }
+    }
 }
