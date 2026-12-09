@@ -80,4 +80,16 @@
             AND stock_quantity >= #{quantity}
     </update>
 
+    <select id="findByLowStock" resultType="com.minierp.api_server.dto.product.ProductDto">
+        SELECT
+            product_id as id,
+            product_name as name,
+            price,
+            stock_quantity
+        FROM
+            products
+        WHERE
+            0 >= stock_quantity
+    </select>
+
 </mapper>

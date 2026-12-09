@@ -21,4 +21,6 @@ public interface ProductMapper {
 
     // 재고 감소
     int decreaseStock(@Param("id") Long productId, @Param("quantity") int quantity);
+
+    List<ProductDto> findByLowStock();
 }

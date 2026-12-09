@@ -84,4 +84,8 @@ public class ProductService {
                     "상품이 존재하지 않거나 재고가 부족합니다.");
         }
     }
+
+    public List<ProductDto> getLowStock() {
+        return productMapper.findByLowStock();
+    }
 }
